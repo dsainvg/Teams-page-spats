@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap'); /* Futuristic font */
+
+/* Universal cursor fix for the entire team page */
+.team-page, .team-page * {
+    cursor: default !important;
+}
+
+/* Override cursor for social links to show pointer */
+.social-icon {
+    cursor: pointer !important;
+}
+
+.team-page {
+    font-family: 'Orbitron', sans-serif; /* Apply futuristic font */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #000010; /* Even darker space blue */
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png'),
+                      radial-gradient(circle at 20% 20%, rgba(100, 100, 255, 0.3) 0%, transparent 70%), /* Nebula effect 1 */
+                      radial-gradient(circle at 80% 70%, rgba(255, 100, 100, 0.2) 0%, transparent 70%); /* Nebula effect 2 */
+    color: #e0e0e0; /* Light text color for contrast */
+    overflow-x: hidden; /* Prevent horizontal scrollbars */
+    padding: 50px 0; /* Added vertical padding */
+    cursor: default; /* Normal cursor */
+}
+
+.team-header {
+    color: #00eaff;
+    text-shadow: 0 0 10px rgba(0, 234, 255, 0.8), 0 0 20px rgba(0, 234, 255, 0.6);
+    font-size: 3em;
+    margin-bottom: 40px;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Increased from 40px for more vertical spacing */
+    padding: 0 20px;
+    margin-bottom: 60px; /* Increased bottom margin */
+    width: 100%;
+    max-width: 1400px; /* Increased from 1200px to provide more space */
+}
+
+.card-container {
+    perspective: 2500px; /* Deeper perspective */
+    position: relative; /* For planet pseudo-elements */
+    display: flex;
+    justify-content: space-evenly; /* Changed from center to space-evenly for better distribution */
+    gap: 50px; /* Increased from 30px for more horizontal spacing */
+    width: 100%;
+    cursor: default; /* Normal cursor */
+}
+
+/* Planet pseudo-elements for the container */
+.card-container::before,
+.card-container::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    z-index: -1; /* Behind the card */
+    opacity: 0.7;
+    filter: blur(10px);
+}
+
+.card-container::before { /* Larger, distant planet */
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, #4a4a8a 0%, #2a2a5a 70%);
+    top: -100px;
+    left: -150px;
+    animation: floatPlanet 15s infinite ease-in-out;
+}
+
+.card-container::after { /* Smaller, closer planet */
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, #8a4a4a 0%, #5a2a2a 70%);
+    bottom: -70px;
+    right: -80px;
+    animation: floatPlanet 10s infinite ease-in-out reverse;
+}
+
+@keyframes floatPlanet {
+    0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+    50% { transform: translateY(-20px) translateX(10px) rotate(5deg); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Large tablets and small desktops (768px - 1023px) */
+@media screen and (max-width: 1023px) {
+    .team-header {
+        font-size: 2.5em;
+        margin-bottom: 30px;
+    }
+    
+    .cards-wrapper {
+        gap: 40px;
+        padding: 0 15px;
+        margin-bottom: 40px;
+    }
+    
+    .card-container {
+        gap: 30px;
+    }
+}
+
+/* Small tablets (768px - 900px) */
+@media screen and (max-width: 900px) {
+    .card-container {
+        gap: 20px;
+        justify-content: center;
+    }
+}
+
+/* Mobile landscape and small tablets (481px - 767px) */
+@media screen and (max-width: 767px) {
+    .team-header {
+        font-size: 2em;
+        margin-bottom: 25px;
+        margin-top: 20px;
+    }
+    
+    .cards-wrapper {
+        gap: 30px;
+        padding: 0 10px;
+        margin-bottom: 30px;
+    }
+    
+    .card-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+}
+
+/* Mobile portrait (up to 480px) */
+@media screen and (max-width: 480px) {
+    .team-page {
+        padding: 20px 0;
+    }
+    
+    .team-header {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+        margin-top: 15px;
+    }
+    
+    .cards-wrapper {
+        gap: 25px;
+        padding: 0 5px;
+        margin-bottom: 25px;
+    }
+}
+
+/* Extra small mobile devices (up to 320px) */
+@media screen and (max-width: 320px) {
+    .team-header {
+        font-size: 1.5em;
+    }
+}

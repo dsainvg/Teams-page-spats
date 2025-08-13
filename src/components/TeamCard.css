@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap'); /* Futuristic font */
+
+/* Universal cursor fix - applies to all elements within cards */
+.card * {
+    cursor: default !important;
+}
+
+.card {
+    width: 200px; /* Reduced by ~40% from 340px */
+    height: 290px; /* Reduced by ~40% from 480px */
+    background-color: transparent; /* Card itself can be transparent or have a base color if needed */
+    transition: box-shadow 0.6s ease-out, background-color 0.5s ease-out;
+    border-radius: 12px; /* Reduced from 20px */
+    box-shadow: 0 0 12px rgba(0, 191, 255, 0.6), 0 0 24px rgba(0, 191, 255, 0.4), inset 0 0 6px rgba(0,191,255,0.3);
+    overflow: hidden; /* Keep this to clip child elements if necessary */
+    text-align: center;
+    border: 1px solid rgba(0, 191, 255, 0.8);
+    position: relative;
+    animation: pulse-border 3s infinite ease-in-out;
+    cursor: default !important; /* Normal cursor instead of text cursor */
+}
+
+.card::before { /* Main background image (groot0.png) - NOW REMOVED */
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: none; /* Effectively removes the background image */
+    border-radius: inherit;
+    opacity: 0; /* Ensure it's not visible */
+    z-index: 0;
+    pointer-events: none;
+}
+
+.card:hover {
+    box-shadow: 0 0 20px rgba(0, 220, 255, 0.9), 0 0 40px rgba(0, 220, 255, 0.7), 0 0 60px rgba(0, 220, 255, 0.5), inset 0 0 10px rgba(0,220,255,0.5);
+}
+
+.card:hover::before { /* Main background image remains hidden on hover */
+    opacity: 0; /* Ensure it stays hidden */
+}
+
+/* New styles for the small, circular top image */
+.card-top-image {
+    position: absolute;
+    top: 30%; /* Adjusted slightly higher for larger image */
+    left: 50%;
+    width: 156px; /* Reduced by ~40% from 260px */
+    height: 156px; /* Reduced by ~40% from 260px */
+    background-size: cover;
+    background-position: center 10%; /* Adjusted from 20% to shift image further up */
+    border-radius: 50%; /* Always circular */
+    border: 1px solid rgba(0, 191, 255, 0.7);
+    box-shadow: 0 0 9px rgba(0, 191, 255, 0.5);
+    z-index: 4; /* On top of content and grid */
+    opacity: 1; /* Always visible */
+    transform: translate(-50%, -50%) scale(1); /* Always at full size and centered */
+    pointer-events: none;
+    cursor: default; /* Normal cursor */
+}
+
+/* Canvas for the grid overlay */
+.grid-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* Above main background (::before at 0) and distortion (::after at 1) */
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    border-radius: inherit; /* Matches card's shape */
+    pointer-events: none; /* Don't interfere with mouse events */
+}
+
+/* Distortion layer - we'll keep this but modify it */
+.card::after { /* Distortion layer */
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.6s ease-out, backdrop-filter 0.6s ease-out;
+    z-index: 1; /* Above main background (::before at 0), below grid (at 2) */
+    pointer-events: none;
+    background-color: rgba(0, 10, 30, 0.3);
+}
+
+.card:hover::after {
+    opacity: 1;
+    backdrop-filter: brightness(0.6) saturate(1.4); /* Darker for better grid visibility */
+}
+
+.card-content {
+    padding: 9px 12px; /* Reduced from 15px 20px */
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    box-sizing: border-box;
+    cursor: default; /* Normal cursor */
+}
+
+.card-image { /* This div now only contains GROOT_Edited.jpg (the hover image) */
+    width: 100%;
+    height: 0; /* No height needed if no image is present */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    opacity: 0; /* Keep hidden as it's part of hover effect group */
+    visibility: hidden;
+    transform: translateY(-20px); 
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out, visibility 0s linear 0.5s;
+    z-index: 1;
+}
+
+.card-name {
+    margin-top: 0;
+    margin-bottom: 5px; /* Reduced from 8px */
+    font-size: 1.2em; /* Reduced from 1.5em */
+    color: #00eaff;
+    text-shadow: 0 0 5px rgba(0, 234, 255, 0.8), 0 0 8px rgba(0, 234, 255, 0.6);
+    transition: color 0.4s ease, text-shadow 0.4s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    padding: 0.2em 0.6em; /* Reduced padding */
+    border-radius: 6px; /* Reduced from 8px */
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    cursor: default; /* Normal cursor */
+}
+
+.card-title {
+    margin-top: 0;
+    margin-bottom: 4px; /* Reduced from 6px */
+    font-size: 0.8em; /* Reduced from 1em */
+    color: #b0d0ff; /* Default color when hidden (though opacity is 0) */
+    font-weight: normal;
+    cursor: default; /* Normal cursor */
+}
+
+.card-description {
+    font-size: 0.7em; /* Reduced from 0.8em */
+    color: #c0d0f0;
+    line-height: 1.3; /* Adjusted from 1.4 */
+    min-height: 0; /* Allow to collapse */
+}
+
+.social-icons {
+    margin-top: 6px; /* Reduced from 10px */
+    padding-top: 5px; /* Reduced from 8px */
+    border-top: 1px solid rgba(0, 191, 255, 0.4);
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Reduced from 15px */
+}
+
+.social-icon {
+    display: inline-block;
+    color: #b0d0ff; /* Icon color */
+    font-size: 1.2em; /* Reduced from 1.6em */
+    transition: color 0.3s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), text-shadow 0.3s ease;
+    cursor: pointer !important; /* Force pointer cursor for clickable icons */
+}
+
+.social-icon:hover {
+    color: #00eaff; /* Brighter icon color on hover */
+    transform: scale(1.3) translateY(-3px) rotate(5deg); /* Reduced Y translation from -5px to -3px */
+    text-shadow: 0 0 5px rgba(0, 234, 255, 0.7);
+    cursor: pointer !important; /* Ensure pointer cursor on hover */
+}
+
+/* Adding a subtle pulse animation to the card border */
+@keyframes pulse-border {
+    0% {
+        border-color: rgba(0, 191, 255, 0.8);
+        box-shadow: 0 0 12px rgba(0, 191, 255, 0.6), 0 0 24px rgba(0, 191, 255, 0.4), inset 0 0 6px rgba(0,191,255,0.3);
+    }
+    50% {
+        border-color: rgba(0, 220, 255, 1);
+        box-shadow: 0 0 16px rgba(0, 220, 255, 0.8), 0 0 30px rgba(0, 220, 255, 0.6), inset 0 0 8px rgba(0,220,255,0.4);
+    }
+    100% {
+        border-color: rgba(0, 191, 255, 0.8);
+        box-shadow: 0 0 12px rgba(0, 191, 255, 0.6), 0 0 24px rgba(0, 191, 255, 0.4), inset 0 0 6px rgba(0,191,255,0.3);
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Large tablets and small desktops (768px - 1023px) */
+@media screen and (max-width: 1023px) {
+    .card-container {
+        gap: 30px;
+    }
+    
+    .card {
+        width: 180px;
+        height: 260px;
+    }
+    
+    .card-top-image {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+/* Small tablets (768px - 900px) */
+@media screen and (max-width: 900px) {
+    .card {
+        width: 160px;
+        height: 240px;
+    }
+    
+    .card-top-image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .card-name {
+        font-size: 1.1em;
+    }
+    
+    .card-title {
+        font-size: 0.75em;
+    }
+}
+
+/* Mobile landscape and small tablets (481px - 767px) */
+@media screen and (max-width: 767px) {
+    .card {
+        width: 220px;
+        height: 300px;
+    }
+    
+    .card-top-image {
+        width: 160px;
+        height: 160px;
+    }
+    
+    .card-name {
+        font-size: 1.3em;
+    }
+    
+    .card-title {
+        font-size: 0.9em;
+    }
+    
+    .social-icons {
+        gap: 15px;
+    }
+    
+    .social-icon {
+        font-size: 1.4em;
+    }
+}
+
+/* Mobile portrait (up to 480px) */
+@media screen and (max-width: 480px) {
+    .card {
+        width: 200px;
+        height: 280px;
+    }
+    
+    .card-top-image {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .card-name {
+        font-size: 1.2em;
+        margin-bottom: 3px;
+    }
+    
+    .card-title {
+        font-size: 0.8em;
+        margin-bottom: 3px;
+    }
+    
+    .social-icons {
+        margin-top: 5px;
+        padding-top: 4px;
+        gap: 12px;
+    }
+    
+    .social-icon {
+        font-size: 1.3em;
+    }
+}
+
+/* Extra small mobile devices (up to 320px) */
+@media screen and (max-width: 320px) {
+    .card {
+        width: 180px;
+        height: 250px;
+    }
+    
+    .card-top-image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .card-name {
+        font-size: 1.1em;
+    }
+    
+    .card-title {
+        font-size: 0.75em;
+    }
+    
+    .social-icon {
+        font-size: 1.2em;
+    }
+}
+
+/* Disable hover effects on primary touch devices (phones/tablets) */
+@media (hover: none) and (pointer: coarse) {
+    .card:hover {
+        box-shadow: 0 0 12px rgba(0, 191, 255, 0.6), 0 0 24px rgba(0, 191, 255, 0.4), inset 0 0 6px rgba(0,191,255,0.3);
+    }
+    
+    .card:hover::after {
+        opacity: 0;
+        backdrop-filter: none;
+    }
+    
+    .social-icon:hover {
+        color: #b0d0ff;
+        transform: none;
+        text-shadow: none;
+    }
+}
+
+/* Disable hover effects on devices that don't support hover at all */
+@media (hover: none) and (any-pointer: coarse) and (max-width: 768px) {
+    .card:hover {
+        box-shadow: 0 0 12px rgba(0, 191, 255, 0.6), 0 0 24px rgba(0, 191, 255, 0.4), inset 0 0 6px rgba(0,191,255,0.3);
+    }
+    
+    .card:hover::after {
+        opacity: 0;
+        backdrop-filter: none;
+    }
+    
+    .social-icon:hover {
+        color: #b0d0ff;
+        transform: none;
+        text-shadow: none;
+    }
+}
+
+/* Disable hover effects on mobile/tablet only (not touch laptops) */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+    .card:hover {
+        box-shadow: 0 0 12px rgba(0, 191, 255, 0.6), 0 0 24px rgba(0, 191, 255, 0.4), inset 0 0 6px rgba(0,191,255,0.3);
+    }
+    
+    .card:hover::after {
+        opacity: 0;
+        backdrop-filter: none;
+    }
+    
+    .social-icon:hover {
+        color: #b0d0ff;
+        transform: none;
+        text-shadow: none;
+    }
+}
